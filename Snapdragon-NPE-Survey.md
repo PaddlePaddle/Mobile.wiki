@@ -92,4 +92,4 @@ aarch64-android-gcc4.9|8.2M        | 7.2M         |
          ]
      )
   ```
-  - Wrapper the C++ APIs of SPNE: see [snpe_ffi.cc](https://github.com/caffe2/caffe2/blob/master/caffe2/mobile/contrib/snpe/snpe_ffi.cc)
+  - Wrap the C++ APIs of SPNE, then use these interfaces in SNPEOp: see [snpe_ffi.cc](https://github.com/caffe2/caffe2/blob/master/caffe2/mobile/contrib/snpe/snpe_ffi.cc)
