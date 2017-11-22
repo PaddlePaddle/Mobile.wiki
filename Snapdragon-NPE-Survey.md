@@ -1,7 +1,7 @@
-- (Architecture)[#architecture]
-- (C++ API)[#c-api]
-- (Benchmark)[#benchmark]
-- (How to integrate in caffe2?)[#]
+- [Architecture](#architecture)
+- [C++ API](#c-api)
+- [Benchmark](#benchmark)
+- [How to integrate in caffe2?](#)
 
 ## Architecture
 
