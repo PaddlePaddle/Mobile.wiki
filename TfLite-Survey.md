@@ -12,10 +12,10 @@
   - Lite Converter
     Also called freeze Graph, it will merge the checkpoint values with the graph structure.
   - Android APP
-   - Jave API
-   - C++ API
-   - Interpreter: The main executive engines
-   - Android Neural Network API.
+    - Jave API
+    - C++ API
+    - Interpreter: The main executive engines
+    - Android Neural Network API.
 
 - What is the relationship between TensorFlow and TfLite?
 
