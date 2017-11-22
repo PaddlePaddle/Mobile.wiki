@@ -9,6 +9,13 @@
   
   See the architecture graph: https://github.com/tensorflow/tensorflow/tree/master/tensorflow/contrib/lite
   ![](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/g3doc/TFLite-Architecture.jpg)
+  - Lite Converter
+    Also called freeze Graph, it will merge the checkpoint values with the graph structure.
+  - Android APP
+   - Jave API
+   - C++ API
+   - Interpreter: The main executive engines
+   - Android Neural Network API.
 
 - What is the relationship between TensorFlow and TfLite?
 
