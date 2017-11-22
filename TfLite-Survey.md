@@ -1,8 +1,8 @@
 - [Architecture](#Architecture)
-- [C++ API](#C++ API)
+- [C++API](#C++API)
 - [Optimization](#Optimization)
 
 
 ## Architecture
-## C++ API
+## C++CPI
 ## Optimization 
