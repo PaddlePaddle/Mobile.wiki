@@ -4,7 +4,7 @@
 - [How to integrate in caffe2?](#how-to-integrate-in-caffe2)
 
 ## Architecture
-
+![](https://user-images.githubusercontent.com/7845005/33125097-4ad7f65a-cfba-11e7-8635-996f8168255f.png)
 - Convert model to DLC(Deep Learning Container) file.
    - Support Caffe, Caffe2, TensorFlow
 - Use SNPE (Snapdragon Neural Processing Engine) to run the model.
