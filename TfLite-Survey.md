@@ -6,6 +6,7 @@
 
 ## Architecture
 - Architecture Introduction
+  
   See the architecture graph: https://github.com/tensorflow/tensorflow/tree/master/tensorflow/contrib/lite
 
 - What is the relationship between TensorFlow and TfLite?
