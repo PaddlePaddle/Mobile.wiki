@@ -8,6 +8,7 @@
 - Architecture Introduction
   
   See the architecture graph: https://github.com/tensorflow/tensorflow/tree/master/tensorflow/contrib/lite
+  ![](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/g3doc/TFLite-Architecture.jpg)
 
 - What is the relationship between TensorFlow and TfLite?
 
