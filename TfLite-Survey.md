@@ -34,5 +34,6 @@ float* output = interpreter->type_output_tensor<float>(0);
 ### Operator Pruning and BuiltinOpResolver
 - [BuiltinOpResolver](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/kernels/register.h#L26): The regular usage will require the developer to use the BuiltinOpResolver, which has [many operators](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/kernels/register.cc#L51).
 - Operator pruning: Users can rewrite other OpResolver to prun the operators.
+### Interpreter && InterpreterBuilder
 
 ## Optimization 
