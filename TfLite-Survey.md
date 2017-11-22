@@ -1,5 +1,5 @@
 - [Architecture](#architecture)
-- [C++ API](#c++api)
+- [C++ API](#c-api)
 - [Optimization](#optimization)
 
 
