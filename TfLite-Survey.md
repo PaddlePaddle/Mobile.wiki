@@ -1,5 +1,5 @@
 - [Architecture](#Architecture)
-- [C++ API](#C++ API)
+- [C++ API](#C++API)
 - [Optimization](#Optimization)
 
 
@@ -8,7 +8,7 @@
 - What is the relationship between TensorFlow and TfLite?
 
   There is no relationship between TensorFlow and TfLite. TfLite is another lightweight inference framework.
-## C++ API
+## C++API
 ### [Programing Model](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/g3doc/apis.md)
 The simple usage is as follows:
 ```cpp
