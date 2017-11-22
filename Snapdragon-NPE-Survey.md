@@ -81,7 +81,7 @@ aarch64-android-gcc4.9|8.2M        | 7.2M         |
 ##  How to integrate in caffe2？
 - [SNPEOp](https://github.com/caffe2/caffe2/blob/master/caffe2/mobile/contrib/snpe/snpe_op.cc)
 
-  - The DLC file is the input
+  - One input is DLC model buffer. 
   ```python
   with open('submodel.dlc', 'rb') as f:
     dlc = f.read()
