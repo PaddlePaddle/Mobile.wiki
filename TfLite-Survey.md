@@ -4,5 +4,34 @@
 
 
 ## Architecture
+- Architecture Introduction
+- What is the relationship between TensorFlow and TfLite?
+  There is no relationship between TensorFlow and TfLite. TfLite is another lightweight inference framework.
 ## C++CPI
+### [Programing Model](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/g3doc/apis.md)
+The simple usage is as follows:
+```cpp
+// 1. Load Model
+tflite::FlatBufferModel model(path_to_model);
+
+// 2. Init and Build Interpreter
+tflite::ops::builtin::BuiltinOpResolver resolver;
+std::unique_ptr<tflite::Interpreter> interpreter;
+tflite::InterpreterBuilder(*model, resolver)(&interpreter);
+
+// 3. Resize input tensors, if desired.
+// Allocate Tensors and fill `input`.
+interpreter->AllocateTensors();
+float* input = interpreter->typed_input_tensor<float>(0);
+
+// 4. Inference
+interpreter->Invoke();
+
+// 5. Read the output
+float* output = interpreter->type_output_tensor<float>(0);
+```
+### Operator Pruning and BuiltinOpResolver
+- [BuiltinOpResolver](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/kernels/register.h#L26): The regular usage will require the developer to use the BuiltinOpResolver, which has [many operators](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/kernels/register.cc#L51).
+- Operator pruning: Users can rewrite other OpResolver to prun the operators.
+
 ## Optimization 
