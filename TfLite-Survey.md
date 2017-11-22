@@ -6,6 +6,7 @@
 ## Architecture
 - Architecture Introduction
 - What is the relationship between TensorFlow and TfLite?
+
   There is no relationship between TensorFlow and TfLite. TfLite is another lightweight inference framework.
 ## C++CPI
 ### [Programing Model](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/g3doc/apis.md)
