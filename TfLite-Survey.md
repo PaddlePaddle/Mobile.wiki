@@ -51,4 +51,5 @@ float* output = interpreter->type_output_tensor<float>(0);
 ### Interpreter && InterpreterBuilder
 
 ## Optimization 
+  - Pre-fused activations: for example, pre-fuse bias adding and activation: https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/kernels/internal/optimized/optimized_ops.h#L281
 ## Performance
