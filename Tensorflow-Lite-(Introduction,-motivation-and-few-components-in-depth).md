@@ -20,16 +20,25 @@ TensorFlow Lite has the following new components on top of what TensorFlow suppo
 4. Mobile-optimized interpreter that focuses on making the speed and size of the app small. The interpreter uses static graph ordering, custom memory allocator and kernels that focus on making the loading, initialization and latency very efficient.
 5. TensorFlow converter that converts TensorFlow models to the TensorFlow Lite model format.
 6. Android Neural Networks library. This library can be leveraged for hardware acceleration if the device supports it.
-7. Smaller in size. TensorFlow Lite is < 300KB in size when all operators are linked and <= 200KB when using only the operators needed for standard supported models (MobileNet and InceptionV3).
+7. Smaller in size than TensorFlow Mobile. TensorFlow Lite is < 300KB in size when all operators are linked and <= 200KB when using only the operators needed for standard supported models (MobileNet and InceptionV3).
 8. Java and C++ API support
 
 ### Architecture overview
+
+The TensorFlow Lite architecture is as follows:
 ![](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/g3doc/TFLite-Architecture.jpg)
 
+At the moment it supports both Android and iOS applications.
+The first step is to convert a trained TensorFlow model to TensorFlow Lite file format (.tflite) using the TensorFlow Lite Converter as mentioned above. This converted model file can now be used in the application.
+
+For deploying the model, following are the important components as shown in the diagram above:
+1. Java API: A wrapper around the C++ API (for Android).
+2. C++ API: This component is responsible for loading the model file and invoking the interpreter for further processing and execution. The same library is used for Android and iOS.
+3. Interpreter: This component executes the model using the defined kernels. The interpreter supports selective kernel loading and developers can also define their own custom kernels that can be used to perform the execution.
+4. On few Android devices, the Interpreter can use the Android Neural Networks API for hardware acceleration or default to using a CPU.
 
 ### Next Sections
-1. Android Neural Network
+1. Android Neural Network API
 2. FlatBuffers
-3. TF for Poets
-
-(author: srinetkavya)
+3. TensorFlow for Poets
+4. MobileNets
