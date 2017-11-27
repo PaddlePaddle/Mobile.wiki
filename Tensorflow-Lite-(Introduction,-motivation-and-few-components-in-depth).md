@@ -23,7 +23,8 @@ TensorFlow Lite has the following new components on top of what TensorFlow suppo
 7. Smaller in size. TensorFlow Lite is < 300KB in size when all operators are linked and <= 200KB when using only the operators needed for standard supported models (MobileNet and InceptionV3).
 8. Java and C++ API support
 
-
+### Architecture overview
+![](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/g3doc/TFLite-Architecture.jpg)
 
 
 ### Next Sections
