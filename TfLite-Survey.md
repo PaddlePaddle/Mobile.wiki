@@ -61,4 +61,5 @@ float* output = interpreter->type_output_tensor<float>(0);
 https://github.com/tensorflow/tensorflow/tree/master/tensorflow/contrib/lite/kernels/internal/optimized
   - a simple arena memory management
 https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/simple_memory_arena.h
+  - NHWC data format
 ## Performance
