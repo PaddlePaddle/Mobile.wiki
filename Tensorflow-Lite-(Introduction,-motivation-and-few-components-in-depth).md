@@ -41,4 +41,4 @@ For deploying the model, following are the important components as shown in the 
 1. Android Neural Network API 
 2. FlatBuffers (srinetkavya)
 3. TensorFlow for Poets
-4. MobileNets
+4. MobileNets (kexinzhao)
