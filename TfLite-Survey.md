@@ -47,12 +47,18 @@ float* output = interpreter->type_output_tensor<float>(0);
 - [BuiltinOpResolver](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/kernels/register.h#L26) 
    - The regular usage will require the developer to use the BuiltinOpResolver, which has [many operators](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/kernels/register.cc#L51).
 - Operator pruning
-  - Users can rewrite other OpResolver to prune the operators.
+  - [Users can rewrite other OpResolver to prune the operators.](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/kernels/register.cc)
 ### Interpreter && InterpreterBuilder
 
 ## Optimization 
   - Optimizing the kernels
      - NEON
      - multi-threads
+     - All the kernel available support int8 and float32
   - Pre-fused activations: for example, pre-fuse bias adding and activation: https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/kernels/internal/optimized/optimized_ops.h#L281
+  - use [FlatBuffers](https://github.com/google/flatbuffers) instead `protobuf-lite` to serialize.
+  - There is a separate optimization for mobilenet
+https://github.com/tensorflow/tensorflow/tree/master/tensorflow/contrib/lite/kernels/internal/optimized
+  - a simple arena memory management
+https://github.com/tensorflow/tensorflow/blob/master/tensorflow/contrib/lite/simple_memory_arena.h
 ## Performance
