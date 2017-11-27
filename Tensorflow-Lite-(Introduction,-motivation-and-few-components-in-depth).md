@@ -38,7 +38,7 @@ For deploying the model, following are the important components as shown in the 
 4. On few Android devices, the Interpreter can use the Android Neural Networks API for hardware acceleration or default to using a CPU.
 
 ### Next Sections
-1. Android Neural Network API
-2. FlatBuffers
+1. Android Neural Network API 
+2. FlatBuffers (srinetkavya)
 3. TensorFlow for Poets
 4. MobileNets
