@@ -2,7 +2,7 @@
 * [Architecture](https://github.com/PaddlePaddle/Mobile/wiki/Android-NN#architecture)
 * [Neural Networks API Programming Model](https://github.com/PaddlePaddle/Mobile/wiki/Android-NN#neural-networks-api-programming-model)
 * [Operands and Operations](https://github.com/PaddlePaddle/Mobile/wiki/Android-NN#operands-and-operations)
-* [C++ API](https://github.com/PaddlePaddle/Mobile/wiki/Android-NN#c-api)
+* [C API](https://github.com/PaddlePaddle/Mobile/wiki/Android-NN#c-api)
 
 
 ## Introduction
@@ -46,9 +46,9 @@ An operation specifies the computations to be performed. Each operation consists
 
 See the [NNAPI API reference](https://developer.android.com/ndk/reference/group___neural_networks.html#gaabbe492c60331b13038e39d4207940e0) for each operation's expected inputs and outputs.
 
-## C++ API
+## C API
 
-The programming model of the C++ NNAPI can be understood by an example. The diagram below represents a model with two operations: an addition followed by a multiplication. The model takes an input tensor and produces one output tensor.
+The programming model of the C NNAPI can be understood by an example. The diagram below represents a model with two operations: an addition followed by a multiplication. The model takes an input tensor and produces one output tensor.
 
 ![](https://developer.android.com/ndk/images/nnapi/nnapi_operands.png)
 
