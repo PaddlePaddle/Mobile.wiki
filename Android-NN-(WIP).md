@@ -23,3 +23,89 @@ The NNAPI has 4 main abstractions:
 2. [Compilation](https://developer.android.com/ndk/reference/group___neural_networks.html#gaaea7d6481c0077bf9547fdb887b55fe6): Represents a configuration for compiling an NNAPI model into lower-level code. Creating a compilation is a synchronous operation, but once successfully created, it can be reused across threads and executions. 
 3. [Memory](https://developer.android.com/ndk/reference/group___neural_networks.html#ga9a6b7719f0613ba9e2c93cffd97ebfc0):  Represents shared memory, memory mapped files, and similar memory buffers. Memory buffers are used by the NNAPI runtime for efficient transfer of data to drivers. Typically, an app creates one shared memory buffer that contains every tensor needed to define the model.
 4. [Execution](https://developer.android.com/ndk/reference/group___neural_networks.html#gace4c4f3201c32eba9d18850e86dea33b): This is an interface that is used for applying the NNAPI model to user data and get results.  Execution is an asynchronous operation. Multiple threads can wait on the same execution. When the execution completes, all threads will be released.
+
+## C++ API
+1. Load Model Parameters
+```cpp
+// Create a memory buffer from the file that contains the trained data.
+ANeuralNetworksMemory* mem1 = NULL;
+int fd = open("training_data", O_RDONLY);
+ANeuralNetworksMemory_createFromFd(file_size, PROT_READ, fd, 0, &mem1);
+```
+
+2. Create Model: A model is the fundamental unit of computation in NNAPI. Each model is defined by one or more Operands and Operations. In order to build a model, follow these steps:
+
+    1. Define an empty Model:
+    ```cpp
+    ANeuralNetworksModel* model = NULL;
+    ANeuralNetworksModel_create(&model);
+    ```
+    2. Add operands to the model:
+    ```cpp
+    // In our example, all our tensors are matrices of dimension [3, 4].
+    ANeuralNetworksOperandType tensor3x4Type;
+    tensor3x4Type.type = ANEURALNETWORKS_TENSOR_FLOAT32;
+    tensor3x4Type.scale = 0.f;    // These fields are useful for quantized tensors.
+    tensor3x4Type.zeroPoint = 0;  // These fields are useful for quantized tensors.
+    tensor3x4Type.dimensionCount = 2;
+    uint32_t dims[2] = {3, 4};
+    tensor3x4Type.dimensions = dims;
+
+    // We also specify operands that are activation function specifiers.
+    ANeuralNetworksOperandType activationType;
+    activationType.type = ANEURALNETWORKS_INT32;
+    activationType.scale = 0.f;
+    activationType.zeroPoint = 0;
+    activationType.dimensionCount = 0;
+    activationType.dimensions = NULL;
+
+    // Now we add the seven operands, in the same order defined in the diagram.
+    ANeuralNetworksModel_addOperand(model, &tensor3x4Type);  // operand 0
+    ANeuralNetworksModel_addOperand(model, &tensor3x4Type);  // operand 1
+    ANeuralNetworksModel_addOperand(model, &activationType); // operand 2
+    ANeuralNetworksModel_addOperand(model, &tensor3x4Type);  // operand 3
+    ANeuralNetworksModel_addOperand(model, &tensor3x4Type);  // operand 4
+    ANeuralNetworksModel_addOperand(model, &activationType); // operand 5
+    ANeuralNetworksModel_addOperand(model, &tensor3x4Type);  // operand 6
+    ```
+
+    3. Set parameter values from the loaded file:
+    ```cpp
+    // In our example, operands 1 and 3 are constant tensors whose value was
+    // established during the training process.
+    const int sizeOfTensor = 3 * 4 * 4;    // The formula for size calculation is dim0 * dim1 * elementSize.
+    ANeuralNetworksModel_setOperandValueFromMemory(model, 1, mem1, 0, sizeOfTensor);
+    ANeuralNetworksModel_setOperandValueFromMemory(model, 3, mem1, sizeOfTensor, sizeOfTensor);
+
+    // We set the values of the activation operands, in our example operands 2 and 5.
+    int32_t noneValue = ANEURALNETWORKS_FUSED_NONE;
+    ANeuralNetworksModel_setOperandValue(model, 2, &noneValue, sizeof(noneValue));
+    ANeuralNetworksModel_setOperandValue(model, 5, &noneValue, sizeof(noneValue));
+    ```
+
+    4. Add every computation operation to the model:
+    ```cpp
+    // We have two operations in our example.
+    // The first consumes operands 1, 0, 2, and produces operand 4.
+    uint32_t addInputIndexes[3] = {1, 0, 2};
+    uint32_t addOutputIndexes[1] = {4};
+    ANeuralNetworksModel_addOperation(model, ANEURALNETWORKS_ADD, 3, addInputIndexes, 1, addOutputIndexes);
+
+    // The second consumes operands 3, 4, 5, and produces operand 6.
+    uint32_t multInputIndexes[3] = {3, 4, 5};
+    uint32_t multInputIndexes[1] = {6};
+    ANeuralNetworksModel_addOperation(model, ANEURALNETWORKS_MUL, 3, multInputIndexes, 1, multOutputIndexes);
+    ```
+
+    5. Identify input and output operands
+    ```cpp
+    // Our model has one input (0) and one output (6).
+    uint32_t modelInputIndexes[1] = {0};
+    uint32_t modelOutputIndexes[1] = {6};
+    ANeuralNetworksModel_identifyInputsAndOutputs(model, 1, modelInputIndexes, 1 modelOutputIndexes);
+    ```
+
+    6. Finish definition of model:
+    ```cpp
+    ANeuralNetworksModel_finish(model);
+    ```
