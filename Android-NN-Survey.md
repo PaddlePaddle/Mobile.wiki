@@ -1,8 +1,8 @@
-* [Introduction]()
-* [Architecture]()
-* [Neural Networks API Programming Model]()
-* [Operands and Operations]()
-* [C++ API]()
+* [Introduction](https://github.com/PaddlePaddle/Mobile/wiki/Android-NN#introduction)
+* [Architecture](https://github.com/PaddlePaddle/Mobile/wiki/Android-NN#architecture)
+* [Neural Networks API Programming Model](https://github.com/PaddlePaddle/Mobile/wiki/Android-NN#neural-networks-api-programming-model)
+* [Operands and Operations](https://github.com/PaddlePaddle/Mobile/wiki/Android-NN#operands-and-operations)
+* [C++ API](https://github.com/PaddlePaddle/Mobile/wiki/Android-NN#c-api)
 
 
 ## Introduction
