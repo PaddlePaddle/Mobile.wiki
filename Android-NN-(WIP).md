@@ -8,6 +8,7 @@ Key Features:
     * dedicated neural networks hardware
     * Graphic Processing Units (GPU)
     * Digital Signal Processing Unit (DSP)
-For devices that lack a specialized vendor driver, the NNAPI runtime relies on optimized code to execute requests on the CPU.
+4. For devices that lack a specialized vendor driver, the NNAPI runtime relies on optimized code to execute requests on the CPU.
 
+### Architecture
 
