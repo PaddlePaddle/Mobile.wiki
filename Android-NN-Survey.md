@@ -36,7 +36,7 @@ The NNAPI has 4 main abstractions:
 ### Operands
 Operands are data objects used in defining the computational graph. These include the input of the model, output of the model, constants and intermediate data that flows from one operation to the other. There are two types of operands in NNAPI:
 1. Scalars: Scalars are single numbers. NNAPI supports scalar values in 32-bit floating point, 32-bit integer, and unsigned 32-bit integer format.
-2. Tensors: Tensors are n-dimensional arrays. NNAPI supports tensors with 32-bit integer, 32-bit floating point, and 8-bit [quantized](https://developer.android.com/ndk/guides/neuralnetworks/index.html#quantized_tensors) values. 
+2. Tensors: Tensors are n-dimensional arrays(The maximum Tensor dimension supported by most operations is 4). NNAPI supports tensors with 32-bit integer, 32-bit floating point, and 8-bit [quantized](https://developer.android.com/ndk/guides/neuralnetworks/index.html#quantized_tensors) values. 
 
 ### Operations
 An operation specifies the computations to be performed. Each operation consists of these elements:
