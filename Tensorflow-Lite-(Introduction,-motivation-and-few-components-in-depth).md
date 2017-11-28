@@ -39,6 +39,6 @@ For deploying the model, following are the important components as shown in the 
 
 ### Next Sections
 1. Android Neural Network API (abhinavarora)
-2. [FlatBuffers](https://github.com/PaddlePaddle/Mobile/wiki/FlatBuffers(WIP))
+2. [FlatBuffers](https://github.com/PaddlePaddle/Mobile/wiki/FlatBuffers)
 3. TensorFlow for Poets
 4. MobileNets (kexinzhao)
