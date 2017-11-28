@@ -24,6 +24,21 @@ The NNAPI has 4 main abstractions:
 3. [Memory](https://developer.android.com/ndk/reference/group___neural_networks.html#ga9a6b7719f0613ba9e2c93cffd97ebfc0):  Represents shared memory, memory mapped files, and similar memory buffers. Memory buffers are used by the NNAPI runtime for efficient transfer of data to drivers. Typically, an app creates one shared memory buffer that contains every tensor needed to define the model.
 4. [Execution](https://developer.android.com/ndk/reference/group___neural_networks.html#gace4c4f3201c32eba9d18850e86dea33b): This is an interface that is used for applying the NNAPI model to user data and get results.  Execution is an asynchronous operation. Multiple threads can wait on the same execution. When the execution completes, all threads will be released.
 
+## Operands and Operations
+
+### Operands
+Operands are data objects used in defining the computational graph. These include the input of the model, output of the model, constants and intermediate data that flows from one operation to the other. There are two types of operands in NNAPI:
+1. Scalars: Scalars are single numbers. NNAPI supports scalar values in 32-bit floating point, 32-bit integer, and unsigned 32-bit integer format.
+2. Tensors: Tensors are n-dimensional arrays. NNAPI supports tensors with 32-bit integer, 32-bit floating point, and 8-bit [quantized](https://developer.android.com/ndk/guides/neuralnetworks/index.html#quantized_tensors) values. 
+
+### Operations
+An operation specifies the computations to be performed. Each operation consists of these elements:
+* an operation type (for example, addition, multiplication, convolution)
+* a list of indexes of the operands that the operation uses for input
+* a list of indexes of the operands that the operation uses for output
+
+See the [NNAPI API reference](https://developer.android.com/ndk/reference/group___neural_networks.html#gaabbe492c60331b13038e39d4207940e0) for each operation's expected inputs and outputs.
+
 ## C++ API
 1. Load Model Parameters
 ```cpp
