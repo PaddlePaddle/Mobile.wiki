@@ -109,3 +109,66 @@ ANeuralNetworksMemory_createFromFd(file_size, PROT_READ, fd, 0, &mem1);
     ```cpp
     ANeuralNetworksModel_finish(model);
     ```
+
+3. Compile the Model: Compilation determines the processors on which the model will be executed and also asks the corresponding drivers to prepare for execution. To compile, follow the following steps:
+
+    1. Create compilation instance:
+    ```cpp
+    // Compile the model.
+    ANeuralNetworksCompilation* compilation;
+    ANeuralNetworksCompilation_create(model, &compilation);
+    ``` 
+
+    2. Set compilation preferences: 
+    ```cpp
+    // Ask to optimize for low power consumption.
+    ANeuralNetworksCompilation_setPreference(compilation, ANEURALNETWORKS_PREFER_LOW_POWER);
+    ```
+    A list of valid preferences can be found [here](https://developer.android.com/ndk/reference/group___neural_networks.html#ga034380829226e2d980b2a7e63c992f18).
+
+    3. Finalize compilation definition:
+    ```cpp
+    ANeuralNetworksCompilation_finish(compilation);
+    ```
+
+4. Execute the model: Execution step applies the model to a set of inputs and stores the computation result to user buffers or memory spaces allocated by the application. Follow the following steps for execution:
+
+   1. Create a new execution instance:
+   ```cpp
+   ANeuralNetworksExecution* run1 = NULL;
+   ANeuralNetworksExecution_create(compilation, &run1);
+   ```
+
+   2. Specify from where the input values are read:
+   ```cpp
+   // Set the single input to our sample model. Since it is small, we won’t use a memory buffer.
+   float32 myInput[3, 4] = { ..the data.. };
+   ANeuralNetworksExecution_setInput(run1, 0, NULL, myInput, sizeof(myInput));
+   ```
+
+   3. Specify where the output values are written:
+   ```cpp
+   // Set the output.
+   float32 myOutput[3, 4];
+   ANeuralNetworksExecution_setOutput(run1, 0, NULL, myOutput, sizeof(myOutput));
+   ```
+
+   4. Schedule the execution to start asynchronously:
+   ```cpp
+   ANeuralNetworksEvent* run1_end = NULL;
+   ANeuralNetworksExecution_startCompute(run1, &run1_end);
+   ```
+
+   5. Wait for the execution to complete:
+   ```cpp
+   ANeuralNetworksEvent_wait(run1_end);
+   ANeuralNetworksEvent_free(run1_end);
+   ANeuralNetworksExecution_free(run1);
+   ```
+
+5. Cleanup: The cleanup step handles the freeing of internal resources used for the computation.
+```cpp
+ANeuralNetworksCompilation_free(compilation);
+ANeuralNetworksModel_free(model);
+ANeuralNetworksMemory_free(mem1);
+```
