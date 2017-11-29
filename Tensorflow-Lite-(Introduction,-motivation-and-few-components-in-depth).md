@@ -38,7 +38,7 @@ For deploying the model, following are the important components as shown in the 
 4. On few Android devices, the Interpreter can use the Android Neural Networks API for hardware acceleration or default to using a CPU.
 
 ### Next Sections
-1. Android Neural Network API (abhinavarora)
+1. [Android Neural Network API](https://github.com/PaddlePaddle/Mobile/wiki/Android-NN-Survey)
 2. [FlatBuffers](https://github.com/PaddlePaddle/Mobile/wiki/FlatBuffers)
 3. TensorFlow for Poets
 4. MobileNets (kexinzhao)
