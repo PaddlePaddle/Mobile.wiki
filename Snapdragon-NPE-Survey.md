@@ -13,7 +13,7 @@
 ## C++ API
 1. Get Available Runtime: CPU,GPU or DSP.
 
-```cpp
+```c++
 static zdl::DlSystem::Runtime_t Runtime;
 if (zdl::SNPE::SNPEFactory::isRuntimeAvailable(zdl::DlSystem::Runtime_t::GPU)) {
   Runtime = zdl::DlSystem::Runtime_t::GPU;
@@ -24,13 +24,13 @@ if (zdl::SNPE::SNPEFactory::isRuntimeAvailable(zdl::DlSystem::Runtime_t::GPU)) {
 
 2. Load Container (called load model)
 
-```cpp
+```c++
 std::unique_ptr<zdl::DlContainer::IDlContainer> container;
 container = zdl::DlContainer::IDlContainer::open(dlc_file);
 ```
 3. Set Network Builder Options Based on the Container
 
-```cpp
+```c++
 std::unique_ptr<zdl::SNPE::SNPE> snpe;
 zdl::SNPE::SNPEBuilder snpeBuilder(container.get());
 snpe = snpeBuilder.setOutputLayers({})
@@ -53,9 +53,9 @@ snpe = snpeBuilder.setOutputLayers({})
    zdl::DlSystem::UserBufferMap& outputMap;
    snpe->execute(inputMap, outputMap);
 
-   # or use TensorMap 
-   # bool execute(const zdl::DlSystem::TensorMap &input,
-   #             zdl::DlSystem::TensorMap &output) noexcept;
+   // or use TensorMap 
+   // bool execute(const zdl::DlSystem::TensorMap &input,
+   //             zdl::DlSystem::TensorMap &output) noexcept;
    ```
 
 6. Summary
