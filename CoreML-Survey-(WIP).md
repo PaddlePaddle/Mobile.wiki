@@ -41,3 +41,12 @@ The CoreML API has the following main abstractions:
       ```cpp
       class MLPredictionOptions
       ``` 
+    * Inspecting Model
+      ```cpp
+      var modelDescription: MLModelDescription
+      ```
+      Metadata about the model, which is also displayed in the Xcode view of the model.
+      ```cpp
+      class MLModelDescription
+      ```
+      Information about the model, primarily the expected input and output format, with additional optional metadata.
