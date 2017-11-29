@@ -47,7 +47,7 @@ snpe = snpeBuilder.setOutputLayers({})
 
 5. Execute the Network & Process Output
 
-   ```cpp
+   ```c++
    zdl::SNPE::SNPE snpe;
    zdl::DlSystem::UserBufferMap& inputMap;
    zdl::DlSystem::UserBufferMap& outputMap;
