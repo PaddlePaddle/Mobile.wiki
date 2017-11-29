@@ -52,6 +52,10 @@ snpe = snpeBuilder.setOutputLayers({})
    zdl::DlSystem::UserBufferMap& inputMap;
    zdl::DlSystem::UserBufferMap& outputMap;
    snpe->execute(inputMap, outputMap);
+
+   # or use TensorMap 
+   # bool execute(const zdl::DlSystem::TensorMap &input,
+   #             zdl::DlSystem::TensorMap &output) noexcept;
    ```
 
 6. Summary
