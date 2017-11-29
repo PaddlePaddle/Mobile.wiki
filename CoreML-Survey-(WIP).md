@@ -8,4 +8,14 @@
 
 ## CoreML Model
 
-CoreML requires that machine learning models are supplied in a specified format called the ML Model format (models with a .mlmodel file extension). This specification is defined in **protobuf**. This specification can be found in  the file [Model.proto](https://github.com/apple/coremltools/blob/master/mlmodel/format/Model.proto). CoreML model can be of various types. For our purpose, the most important type is the NeuralNetwork type. The protobuf message for this is defined in [NeuralNetwork.proto](https://github.com/apple/coremltools/blob/master/mlmodel/format/NeuralNetwork.proto).  
+CoreML requires that machine learning models are supplied in a specified format called the ML Model format (models with a .mlmodel file extension). This specification is defined in **protobuf**. This specification can be found in  the file [Model.proto](https://github.com/apple/coremltools/blob/master/mlmodel/format/Model.proto). CoreML model can be of various types. For our purpose, the most important type is the NeuralNetwork type. The protobuf message for this is defined in [NeuralNetwork.proto](https://github.com/apple/coremltools/blob/master/mlmodel/format/NeuralNetwork.proto). 
+
+Apple provides several popular, open source [models](https://developer.apple.com/machine-learning/) that are already in the Core ML model format. 
+
+### Model Conversion
+If a machine learning model is created and trained using a third-party machine learning tool, then it needs to be converted to the Core ML model format. Apple provides a python package called [coremltools](https://github.com/apple/coremltools) for creating, examining, and testing models in the .mlmodel format. The deep learning frameworks currently supported by *coremltools* are:
+1. Caffe v1
+2. Keras 1.2.2+
+
+### How can PaddlePaddle be used with Core ML
+If we wish to integrate PaddlePaddle with Core ML, then we will have to write a custom Conversion tool for converting PaddlePaddle model to CoreML .mlmodel format. There is no tutorial on how to write such custom conversion tools. We can rely on the open source converters written for [Caffe](https://github.com/apple/coremltools/tree/master/caffeconverter) and [Keras](https://github.com/apple/coremltools/tree/master/coremltools/converters/keras). 
