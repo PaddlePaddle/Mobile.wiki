@@ -50,3 +50,22 @@ The CoreML API has the following main abstractions:
       class MLModelDescription
       ```
       Information about the model, primarily the expected input and output format, with additional optional metadata.
+
+2. Model Layers: An interface for the behavior of custom neural network layers is defined in the protocol [MLCustomLayer](https://developer.apple.com/documentation/coreml/mlcustomlayer). This protocol exposes the following methods:
+    * Create Layer
+      ```cpp
+      init(parameters: [String : Any])
+      ```
+
+    * Integrating a Layer 
+      ```cpp
+      func setWeightData([Data])
+      ```
+      ```cpp
+      func outputShapes(forInputShapes: [[NSNumber]])
+      ```
+
+    * Evaluating a Layer
+      ```cpp
+      func evaluate(inputs: [MLMultiArray], outputs: [MLMultiArray])
+      ```
