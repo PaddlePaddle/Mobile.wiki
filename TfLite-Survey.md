@@ -1,7 +1,7 @@
 - [Architecture](#architecture)
 - [C++ API](#c-api)
 - [Optimization](#optimization)
-- [Performance](#performance)
+- [How to Integrate Android Neural Networks API]
 
 
 ## Architecture
