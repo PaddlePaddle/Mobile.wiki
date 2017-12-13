@@ -1,5 +1,3 @@
-Welcome to the Mobile wiki!
-
 ## Release of PaddlePaddle Mobile Inference Library
 ### 2017-12-13
 #### Release Note
