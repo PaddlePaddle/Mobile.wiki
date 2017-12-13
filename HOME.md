@@ -1,6 +1,6 @@
 Welcome to the Mobile wiki!
 
-## Release of PaddlePaddle for Mobile
+## Release of PaddlePaddle Mobile Inference Library
 ### 2017-12-13
 #### Release Note
 - Optimized for mobilenet.
